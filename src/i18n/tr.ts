@@ -28,6 +28,7 @@ export const tr: Copy = {
   },
   evidence: {
     title: 'Kanıt',
+    lead: 'Her modelin nerede çalıştığını ve nerede çalışmadığını yayımlıyoruz.',
     items: [
       { label: 'İlk doğrulama', value: '~0,2 dB', body: 'Kendi tam dalga çözücümüzün Austin kıyaslamasına (VV) göre sonucu. Bu bir çözücü sonucudur, model sonucu değildir.' },
       { label: 'Model performansı', value: '[SONUÇ]', body: 'Eğitimde görülmemiş tasarımlardaki hata dağılımı; sürüm ve tarihle, başarısız durumlar dahil.' },
@@ -88,10 +89,29 @@ export const tr: Copy = {
     primary: 'Teknik görüşme planlayın',
     secondary: 'Doğrulama notu (PDF)',
     pending: 'Henüz mevcut değil',
+    points: [
+      'Pilotlar gizli olmayan veya kamuya açık geometrilerle başlar',
+      'Kapsam ve süre baştan kararlaştırılır',
+      'Doğrudan bir mühendisle konuşursunuz',
+    ],
+  },
+  form: {
+    firstName: 'Ad',
+    lastName: 'Soyad',
+    email: 'E-posta adresi',
+    phone: 'Telefon numarası',
+    website: 'Şirket web sitesi',
+    message: 'Mesaj',
+    warning: 'Lütfen gizli veya ihracat kontrolüne tabi bilgi paylaşmayın.',
+    send: 'Gönder',
+    sending: 'Gönderiliyor…',
+    success: 'Teşekkürler. Mesajınız gönderildi.',
+    error: 'Mesajınız gönderilemedi. Lütfen tekrar deneyin.',
+    unavailable: 'Bu form henüz etkin değil.',
   },
   footer: {
     company: '© 2026 [Şirket adı] Ltd.',
     legal: '[Teknopark adresi] · MERSİS [NO] · KEP [ADRES]',
-    contact: '[iletisim@alanadi]',
+    contact: 'İletişim',
   },
 };

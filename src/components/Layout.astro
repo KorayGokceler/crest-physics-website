@@ -1,0 +1,64 @@
+---
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '../styles/global.css';
+import Logo from './Logo.astro';
+import ContactBand from './ContactBand.astro';
+import { base, copy, href, type Lang, type Page } from '../i18n';
+
+interface Props { lang: Lang; page: Page }
+const { lang, page } = Astro.props;
+const t = copy[lang];
+const pages = ['approach', 'evidence', 'security', 'about'] as const;
+const title =
+  page === '' ? t.meta.title : `${page === 'contact' ? t.footer.contact : t.nav[page]} | Crest Physics`;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={t.meta.description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#f4f3ef" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href={href(lang)}><Logo />Crest Physics</a>
+        <nav class="links" aria-label={t.nav.label}>
+          {pages.map((p) => (
+            <a href={href(lang, p)} aria-current={p === page ? 'page' : undefined}>{t.nav[p]}</a>
+          ))}
+        </nav>
+        <nav class="lang" aria-label={t.langLabel}>
+          <a href={href('en', page)} lang="en" hreflang="en" aria-label="English" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+          <span aria-hidden="true">/</span>
+          <a href={href('tr', page)} lang="tr" hreflang="tr" aria-label="Türkçe" aria-current={lang === 'tr' ? 'page' : undefined}>TR</a>
+        </nav>
+        <a class="button primary small" href={href(lang, 'contact')}>{t.nav.cta}</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+      {page !== 'contact' && <ContactBand lang={lang} />}
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span class="company"><Logo />{t.footer.company}</span>
+        <span>{t.footer.legal}</span>
+        <a href={href(lang, 'contact')}>{t.footer.contact}</a>
+      </div>
+    </footer>
+  </body>
+</html>

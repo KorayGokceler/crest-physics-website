@@ -1,0 +1,47 @@
+---
+import Layout from '../../components/Layout.astro';
+import MeshFigure from '../../components/MeshFigure.astro';
+import { copy, href, langPaths, noteHref } from '../../i18n';
+
+export const getStaticPaths = () => langPaths;
+const { lang } = Astro.props;
+const t = copy[lang];
+---
+<Layout lang={lang} page="">
+  <section class="hero wrap">
+    <div>
+      <p class="eyebrow">{t.hero.eyebrow}</p>
+      <h1>{t.hero.title[0]}<br />{t.hero.title[1]}</h1>
+      <p class="lead">{t.hero.body}</p>
+      <div class="actions">
+        <a class="button primary" href={href(lang, 'contact')}>{t.hero.primary}</a>
+        <a class="button" href={noteHref ?? '#contact'}>{t.hero.secondary}</a>
+      </div>
+    </div>
+    <MeshFigure copy={t.figure} />
+  </section>
+  <section class="evidence" aria-label={t.evidence.title}>
+    <div class="wrap columns">
+      {t.evidence.items.map((item) => (
+        <div>
+          <h2 class="eyebrow">{item.label}</h2>
+          <p class="value">{item.value}</p>
+          <p class="small-text">{item.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="dark">
+    <div class="section wrap">
+      <div class="intro">
+        <h2>{t.timeline.title}</h2>
+        <p>{t.timeline.body}</p>
+      </div>
+      <ol class="timeline">
+        {t.timeline.items.map((item) => (
+          <li><span class="when">{item.when}</span><span class="what">{item.what}</span></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Layout>

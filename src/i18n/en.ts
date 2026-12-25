@@ -25,6 +25,7 @@ export const en = {
   },
   evidence: {
     title: 'Evidence',
+    lead: "We publish where each model works and where it doesn't.",
     items: [
       { label: 'First validation', value: '~0.2 dB', body: 'Our own full-wave solver against the Austin benchmark (VV). This is a solver result, not a model result.' },
       { label: 'Model performance', value: '[RESULT]', body: 'Error distribution on designs unseen in training, with version and date, failure cases included.' },
@@ -85,11 +86,30 @@ export const en = {
     primary: 'Schedule a technical call',
     secondary: 'Validation note (PDF)',
     pending: 'Not available yet',
+    points: [
+      'Pilots start with unclassified or public geometries',
+      'Scope and duration are agreed up front',
+      'You talk directly to an engineer',
+    ],
+  },
+  form: {
+    firstName: 'First name',
+    lastName: 'Last name',
+    email: 'Email address',
+    phone: 'Phone number',
+    website: 'Company website',
+    message: 'Message',
+    warning: 'Please do not include classified or export-controlled information.',
+    send: 'Send',
+    sending: 'Sending…',
+    success: 'Thank you. Your message has been sent.',
+    error: 'Your message could not be sent. Please try again.',
+    unavailable: 'This form is not active yet.',
   },
   footer: {
     company: '© 2026 [Company name] Ltd.',
     legal: '[Technopark address] · MERSİS [NO] · KEP [ADDRESS]',
-    contact: '[contact@domain]',
+    contact: 'Contact',
   },
 };
 

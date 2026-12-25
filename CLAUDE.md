@@ -1,23 +1,25 @@
 # Crest Physics website
 
-Marketing website for Crest Physics, a small company that builds neural models trained on high-fidelity engineering simulations. The homepage design and English copy are in `Ana sayfa (EN).pdf`, which is the source of truth for both.
+Marketing website for Crest Physics, a small company that builds neural models trained on high-fidelity engineering simulations. The homepage design and English copy are in `Ana sayfa (EN).pdf`, which is the source of truth for the look and the wording. The PDF shows one long page; the site splits it into separate pages.
 
 ## Stack and commands
 
-Static [Astro](https://astro.build) site, plain CSS, self-hosted IBM Plex fonts, no client-side JavaScript.
+Static [Astro](https://astro.build) site, plain CSS, self-hosted IBM Plex fonts, no client-side JavaScript except the contact form's submit script.
 
 - `npm install`: install dependencies
 - `npm run dev`: local server at http://localhost:4321/crest-physics-website/
 - `npm run build`: build to `dist/`
 - Pushing to `main` publishes to https://skygok.github.io/crest-physics-website/ via `.github/workflows/deploy.yml`
 
-Internal links must use the `base` prefix from `Home.astro`, because the site is served from a subpath.
+Build internal links with `href()` from `src/i18n/index.ts`, because the site is served from a subpath.
 
 Where things live:
 
 - `src/i18n/en.ts`, `src/i18n/tr.ts`: all page copy. Change both together.
-- `src/site.ts`: contact email and validation note path. While null, the closing buttons are inactive.
-- `src/components/Home.astro`: the homepage, shared by `/` (English) and `/tr/` (Turkish)
+- `src/site.ts`: contact form endpoint and validation note path. While null, the form's Send button and the validation note button are inactive.
+- `src/pages/[...lang]/`: one file per page, built for both `/` (English) and `/tr/` (Turkish)
+- `src/components/Layout.astro`: header, footer and closing band shared by every page
+- `src/components/ContactForm.astro`: contact form; posts to the endpoint in `src/site.ts`
 - `src/styles/global.css`: all styles
 
 ## Why we are building it
@@ -31,17 +33,16 @@ The site should:
 - Convince engineers in defense and industrial programs that the approach is credible.
 - Get them to start a pilot on an unclassified model, book a technical call, or download the validation note (PDF).
 
-## Homepage sections, in order
+## Pages
 
-1. Header: Approach, Evidence, Security, About, EN / TR switch, "Talk to an engineer"
-2. Hero: headline, two CTAs, illustrative mesh/field figure
-3. Evidence strip: first validation, model performance, speed
-4. Problem and three steps: geometry and mesh, neural prediction, solver verification
-5. Timeline (dark band): slide rule, electronic computers, finite elements, solvers that learn physics
-6. Security and deployment
-7. Physics roadmap: electromagnetics (first product), more electromagnetic problems (in development), structural/thermal/fluid (vision)
-8. Team
-9. Closing CTA, then footer with company details
+- Home: hero with mesh figure, evidence strip, timeline (dark band)
+- Approach: problem, three steps, physics roadmap (first product, in development, vision)
+- Evidence: first validation, model performance, speed
+- Security: security and deployment table
+- About: team
+- Contact: contact form. Contact goes through this form, not an email link.
+
+Every page except Contact ends with the closing call to action.
 
 ## Content rules
 

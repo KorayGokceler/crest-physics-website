@@ -1,0 +1,22 @@
+---
+import Layout from '../../components/Layout.astro';
+import { copy, langPaths } from '../../i18n';
+
+export const getStaticPaths = () => langPaths;
+const { lang } = Astro.props;
+const t = copy[lang];
+---
+<Layout lang={lang} page="security">
+  <section class="section wrap split">
+    <div>
+      <p class="eyebrow">{t.security.eyebrow}</p>
+      <h1 class="page-title">{t.security.title}</h1>
+      <p>{t.security.body}</p>
+    </div>
+    <dl>
+      {t.security.rows.map((row) => (
+        <div><dt>{row.term}</dt><dd>{row.detail}</dd></div>
+      ))}
+    </dl>
+  </section>
+</Layout>

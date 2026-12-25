@@ -1,0 +1,39 @@
+---
+import Layout from '../../components/Layout.astro';
+import { copy, langPaths } from '../../i18n';
+
+export const getStaticPaths = () => langPaths;
+const { lang } = Astro.props;
+const t = copy[lang];
+---
+<Layout lang={lang} page="approach">
+  <section class="section wrap">
+    <div class="intro">
+      <h1 class="page-title">{t.approach.title}</h1>
+      <p>{t.approach.body}</p>
+    </div>
+    <ol class="columns steps">
+      {t.approach.steps.map((step, i) => (
+        <li>
+          <span class="number" aria-hidden="true">0{i + 1}</span>
+          <h3>{step.title}</h3>
+          <p class="small-text">{step.body}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section class="ruled">
+    <div class="section wrap">
+      <h2>{t.physics.title}</h2>
+      <ul class="cards">
+        {t.physics.items.map((item) => (
+          <li>
+            <p class="eyebrow">{item.stage}</p>
+            <h3>{item.title}</h3>
+            <p class="small-text">{item.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Layout>

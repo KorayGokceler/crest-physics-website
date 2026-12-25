@@ -1,0 +1,25 @@
+---
+import Layout from '../../components/Layout.astro';
+import { copy, langPaths } from '../../i18n';
+
+export const getStaticPaths = () => langPaths;
+const { lang } = Astro.props;
+const t = copy[lang];
+---
+<Layout lang={lang} page="evidence">
+  <section class="section wrap">
+    <h1 class="page-title">{t.evidence.title}</h1>
+    <p class="lead page-lead">{t.evidence.lead}</p>
+  </section>
+  <section class="evidence" aria-label={t.evidence.title}>
+    <div class="wrap columns">
+      {t.evidence.items.map((item) => (
+        <div>
+          <h2 class="eyebrow">{item.label}</h2>
+          <p class="value">{item.value}</p>
+          <p class="small-text">{item.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</Layout>

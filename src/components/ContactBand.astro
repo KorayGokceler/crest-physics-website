@@ -1,0 +1,20 @@
+---
+import { copy, href, noteHref, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+---
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div>
+      <h2>{t.contact.title}</h2>
+      <p>{t.contact.body}</p>
+    </div>
+    <div class="actions">
+      <a class="button primary" href={href(lang, 'contact')}>{t.contact.primary}</a>
+      {noteHref
+        ? <a class="button" href={noteHref}>{t.contact.secondary}</a>
+        : <button class="button" type="button" disabled title={t.contact.pending}>{t.contact.secondary}</button>}
+    </div>
+  </div>
+</section>
