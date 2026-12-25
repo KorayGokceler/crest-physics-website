@@ -46,12 +46,18 @@ Every page except Contact ends with the closing call to action.
 
 ## Content rules
 
-- Bracketed text such as `[RESULT]`, `[MEASUREMENT]`, `[STATUS]` or `[SURNAME]` is missing information. Never invent a value; keep the placeholder and ask. None should remain at launch.
+- Bracketed text such as `[RESULT]`, `[MEASUREMENT]`, `[STATUS]` or `[TITLE]` is missing information. Never invent a value; keep the placeholder and ask. None should remain at launch.
 - Keep claims exact. The ~0.2 dB figure is our own full-wave solver against the Austin benchmark (VV), a **solver** result, not a model result.
 - Keep what works today, what is in development and what is vision clearly separate. Label illustrative figures as illustrative.
 - State known limits and failure cases openly. This honesty is part of the pitch.
 - Tone: plain, precise, engineer to engineer. No hype.
 - The site is bilingual (English and Turkish). The Turkish copy is a draft translation and needs a founder's review before launch.
+
+## Company status
+
+The founders are Koray Gökçeler and Gökhan Dülger. The PDF misspells the second surname as "Dükger"; do not copy it.
+
+Crest Physics is not a registered company yet (as of 2026-12-25). Do not write "Ltd." or show MERSİS, KEP or a company address. Once it is registered, add the legal details to the footer.
 
 ## Visual direction
 

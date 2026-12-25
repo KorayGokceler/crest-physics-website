@@ -76,8 +76,8 @@ export const en = {
     title: 'You talk directly to an engineer.',
     body: 'We are a small team. The person who built the model is in every meeting.',
     people: [
-      { name: 'Koray [SURNAME]', role: 'Founder · [TITLE]', bio: '[Background in computational physics and machine learning, publications]' },
-      { name: 'Gökhan Dükger', role: 'Founder · [TITLE]', bio: '[Expertise and background]' },
+      { name: 'Koray Gökçeler', role: 'Founder · [TITLE]', bio: '[Background in computational physics and machine learning, publications]' },
+      { name: 'Gökhan Dülger', role: 'Founder · [TITLE]', bio: '[Expertise and background]' },
     ],
   },
   contact: {
@@ -107,8 +107,7 @@ export const en = {
     unavailable: 'This form is not active yet.',
   },
   footer: {
-    company: '© 2026 [Company name] Ltd.',
-    legal: '[Technopark address] · MERSİS [NO] · KEP [ADDRESS]',
+    company: '© 2026 Crest Physics',
     contact: 'Contact',
   },
 };

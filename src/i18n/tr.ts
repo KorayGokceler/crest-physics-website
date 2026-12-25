@@ -79,8 +79,8 @@ export const tr: Copy = {
     title: 'Doğrudan bir mühendisle konuşursunuz.',
     body: 'Küçük bir ekibiz. Modeli geliştiren kişi her toplantıda yer alır.',
     people: [
-      { name: 'Koray [SOYADI]', role: 'Kurucu · [UNVAN]', bio: '[Hesaplamalı fizik ve makine öğrenmesi geçmişi, yayınlar]' },
-      { name: 'Gökhan Dükger', role: 'Kurucu · [UNVAN]', bio: '[Uzmanlık ve geçmiş]' },
+      { name: 'Koray Gökçeler', role: 'Kurucu · [UNVAN]', bio: '[Hesaplamalı fizik ve makine öğrenmesi geçmişi, yayınlar]' },
+      { name: 'Gökhan Dülger', role: 'Kurucu · [UNVAN]', bio: '[Uzmanlık ve geçmiş]' },
     ],
   },
   contact: {
@@ -110,8 +110,7 @@ export const tr: Copy = {
     unavailable: 'Bu form henüz etkin değil.',
   },
   footer: {
-    company: '© 2026 [Şirket adı] Ltd.',
-    legal: '[Teknopark adresi] · MERSİS [NO] · KEP [ADRES]',
+    company: '© 2026 Crest Physics',
     contact: 'İletişim',
   },
 };
