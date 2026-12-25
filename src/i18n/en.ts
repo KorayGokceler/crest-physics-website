@@ -59,7 +59,7 @@ export const en = {
       { term: 'Deployment', detail: 'On-premises and air-gapped operation. [STATUS]' },
       { term: 'Pilot work', detail: 'Starts with unclassified or public geometries.' },
       { term: 'Sovereign stack', detail: 'Our own solvers and our own models, with no dependence on foreign licenses.' },
-      { term: 'Certifications', detail: 'ISO 9001 and facility security clearance processes. [STATUS]' },
+      { term: 'Certifications', detail: 'ISO 9001 and facility security clearance. Planned after company registration.' },
       { term: 'Known limits', detail: "We publish where each model works and where it doesn't." },
     ],
   },

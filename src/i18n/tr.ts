@@ -62,7 +62,7 @@ export const tr: Copy = {
       { term: 'Kurulum', detail: 'Kurum içi ve dış ağlardan yalıtılmış çalışma. [DURUM]' },
       { term: 'Pilot çalışma', detail: 'Gizli olmayan veya kamuya açık geometrilerle başlar.' },
       { term: 'Yerli altyapı', detail: 'Kendi çözücülerimiz ve kendi modellerimiz; yabancı lisanslara bağımlılık yok.' },
-      { term: 'Sertifikalar', detail: 'ISO 9001 ve tesis güvenlik belgesi süreçleri. [DURUM]' },
+      { term: 'Sertifikalar', detail: 'ISO 9001 ve tesis güvenlik belgesi. Şirket kuruluşundan sonra planlanıyor.' },
       { term: 'Bilinen sınırlar', detail: 'Her modelin nerede çalıştığını ve nerede çalışmadığını yayımlıyoruz.' },
     ],
   },
