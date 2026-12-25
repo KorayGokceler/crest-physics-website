@@ -1,0 +1,15 @@
+{
+  "name": "crest-physics-website",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^6.0.0",
+    "@fontsource/ibm-plex-sans": "^6.0.0",
+    "astro": "^7.5.3"
+  }
+}

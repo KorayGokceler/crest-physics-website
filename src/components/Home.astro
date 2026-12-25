@@ -1,0 +1,187 @@
+---
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '../styles/global.css';
+import Logo from './Logo.astro';
+import MeshFigure from './MeshFigure.astro';
+import { site } from '../site';
+import { en } from '../i18n/en';
+import { tr } from '../i18n/tr';
+
+interface Props { lang: 'en' | 'tr' }
+const { lang } = Astro.props;
+const t = { en, tr }[lang];
+const home = lang === 'en' ? '/' : '/tr/';
+const callHref = site.contactEmail ? `mailto:${site.contactEmail}` : undefined;
+const noteHref = site.validationNote ?? undefined;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#f4f3ef" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href={home}><Logo />Crest Physics</a>
+        <nav class="links" aria-label={t.nav.label}>
+          <a href="#approach">{t.nav.approach}</a>
+          <a href="#evidence">{t.nav.evidence}</a>
+          <a href="#security">{t.nav.security}</a>
+          <a href="#about">{t.nav.about}</a>
+        </nav>
+        <nav class="lang" aria-label={t.langLabel}>
+          <a href="/" lang="en" hreflang="en" aria-label="English" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+          <span aria-hidden="true">/</span>
+          <a href="/tr/" lang="tr" hreflang="tr" aria-label="Türkçe" aria-current={lang === 'tr' ? 'page' : undefined}>TR</a>
+        </nav>
+        <a class="button primary small" href="#contact">{t.nav.cta}</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero wrap">
+        <div>
+          <p class="eyebrow">{t.hero.eyebrow}</p>
+          <h1>{t.hero.title[0]}<br />{t.hero.title[1]}</h1>
+          <p class="lead">{t.hero.body}</p>
+          <div class="actions">
+            <a class="button primary" href="#contact">{t.hero.primary}</a>
+            <a class="button" href={noteHref ?? '#contact'}>{t.hero.secondary}</a>
+          </div>
+        </div>
+        <MeshFigure copy={t.figure} />
+      </section>
+
+      <section id="evidence" class="evidence" aria-label={t.evidence.title}>
+        <div class="wrap columns">
+          {t.evidence.items.map((item) => (
+            <div>
+              <h2 class="eyebrow">{item.label}</h2>
+              <p class="value">{item.value}</p>
+              <p class="small-text">{item.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="approach" class="section wrap">
+        <div class="intro">
+          <h2>{t.approach.title}</h2>
+          <p>{t.approach.body}</p>
+        </div>
+        <ol class="columns steps">
+          {t.approach.steps.map((step, i) => (
+            <li>
+              <span class="number" aria-hidden="true">0{i + 1}</span>
+              <h3>{step.title}</h3>
+              <p class="small-text">{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="dark">
+        <div class="section wrap">
+          <div class="intro">
+            <h2>{t.timeline.title}</h2>
+            <p>{t.timeline.body}</p>
+          </div>
+          <ol class="timeline">
+            {t.timeline.items.map((item) => (
+              <li><span class="when">{item.when}</span><span class="what">{item.what}</span></li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="security" class="section wrap split">
+        <div>
+          <p class="eyebrow">{t.security.eyebrow}</p>
+          <h2>{t.security.title}</h2>
+          <p>{t.security.body}</p>
+        </div>
+        <dl>
+          {t.security.rows.map((row) => (
+            <div><dt>{row.term}</dt><dd>{row.detail}</dd></div>
+          ))}
+        </dl>
+      </section>
+
+      <section class="ruled">
+        <div class="section wrap">
+          <h2>{t.physics.title}</h2>
+          <ul class="cards">
+            {t.physics.items.map((item) => (
+              <li>
+                <p class="eyebrow">{item.stage}</p>
+                <h3>{item.title}</h3>
+                <p class="small-text">{item.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="about" class="ruled">
+        <div class="section wrap split">
+          <div>
+            <p class="eyebrow">{t.team.eyebrow}</p>
+            <h2>{t.team.title}</h2>
+            <p>{t.team.body}</p>
+          </div>
+          <ul class="people">
+            {t.team.people.map((person) => (
+              <li>
+                <h3>{person.name}</h3>
+                <p class="role">{person.role}</p>
+                <p class="small-text">{person.bio}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="contact" class="contact">
+        <div class="wrap">
+          <div>
+            <h2>{t.contact.title}</h2>
+            <p>{t.contact.body}</p>
+          </div>
+          <div class="actions">
+            {[
+              { href: callHref, label: t.contact.primary, primary: true },
+              { href: noteHref, label: t.contact.secondary, primary: false },
+            ].map(({ href, label, primary }) => (
+              href
+                ? <a class:list={['button', { primary }]} href={href}>{label}</a>
+                : <button class:list={['button', { primary }]} type="button" disabled title={t.contact.pending}>{label}</button>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span class="company"><Logo />{t.footer.company}</span>
+        <span>{t.footer.legal}</span>
+        {site.contactEmail
+          ? <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+          : <span>{t.footer.contact}</span>}
+      </div>
+    </footer>
+  </body>
+</html>
