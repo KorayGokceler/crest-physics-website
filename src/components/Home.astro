@@ -13,9 +13,11 @@ import { tr } from '../i18n/tr';
 interface Props { lang: 'en' | 'tr' }
 const { lang } = Astro.props;
 const t = { en, tr }[lang];
-const home = lang === 'en' ? '/' : '/tr/';
+// Prefix for internal links, always ending in a slash.
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const home = lang === 'en' ? base : `${base}tr/`;
 const callHref = site.contactEmail ? `mailto:${site.contactEmail}` : undefined;
-const noteHref = site.validationNote ?? undefined;
+const noteHref = site.validationNote ? base + site.validationNote.replace(/^\//, '') : undefined;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -28,7 +30,7 @@ const noteHref = site.validationNote ?? undefined;
     <meta property="og:description" content={t.meta.description} />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#f4f3ef" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
   </head>
   <body>
     <a class="skip" href="#main">{t.skip}</a>
@@ -43,9 +45,9 @@ const noteHref = site.validationNote ?? undefined;
           <a href="#about">{t.nav.about}</a>
         </nav>
         <nav class="lang" aria-label={t.langLabel}>
-          <a href="/" lang="en" hreflang="en" aria-label="English" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+          <a href={base} lang="en" hreflang="en" aria-label="English" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
           <span aria-hidden="true">/</span>
-          <a href="/tr/" lang="tr" hreflang="tr" aria-label="Türkçe" aria-current={lang === 'tr' ? 'page' : undefined}>TR</a>
+          <a href={`${base}tr/`} lang="tr" hreflang="tr" aria-label="Türkçe" aria-current={lang === 'tr' ? 'page' : undefined}>TR</a>
         </nav>
         <a class="button primary small" href="#contact">{t.nav.cta}</a>
       </div>

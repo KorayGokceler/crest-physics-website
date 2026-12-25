@@ -7,8 +7,11 @@ Marketing website for Crest Physics, a small company that builds neural models t
 Static [Astro](https://astro.build) site, plain CSS, self-hosted IBM Plex fonts, no client-side JavaScript.
 
 - `npm install`: install dependencies
-- `npm run dev`: local server at http://localhost:4321
+- `npm run dev`: local server at http://localhost:4321/crest-physics-website/
 - `npm run build`: build to `dist/`
+- Pushing to `main` publishes to https://skygok.github.io/crest-physics-website/ via `.github/workflows/deploy.yml`
+
+Internal links must use the `base` prefix from `Home.astro`, because the site is served from a subpath.
 
 Where things live:
 
