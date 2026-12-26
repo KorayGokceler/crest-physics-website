@@ -79,8 +79,8 @@ export const tr: Copy = {
     title: 'Doğrudan bir mühendisle konuşursunuz.',
     body: 'Küçük bir ekibiz. Modeli geliştiren kişi her toplantıda yer alır.',
     people: [
-      { name: 'Koray Gökçeler', role: 'Kurucu · [UNVAN]', bio: '[Hesaplamalı fizik ve makine öğrenmesi geçmişi, yayınlar]' },
-      { name: 'Gökhan Dülger', role: 'Kurucu · [UNVAN]', bio: '[Uzmanlık ve geçmiş]' },
+      { name: 'Koray Gökçeler', role: 'Kurucu · CTO', bio: '[Hesaplamalı fizik ve makine öğrenmesi geçmişi, yayınlar]' },
+      { name: 'Gökhan Dülger', role: 'Kurucu · CEO', bio: '[Uzmanlık ve geçmiş]' },
     ],
   },
   contact: {

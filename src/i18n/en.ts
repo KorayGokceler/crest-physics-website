@@ -76,8 +76,8 @@ export const en = {
     title: 'You talk directly to an engineer.',
     body: 'We are a small team. The person who built the model is in every meeting.',
     people: [
-      { name: 'Koray Gökçeler', role: 'Founder · [TITLE]', bio: '[Background in computational physics and machine learning, publications]' },
-      { name: 'Gökhan Dülger', role: 'Founder · [TITLE]', bio: '[Expertise and background]' },
+      { name: 'Koray Gökçeler', role: 'Founder · CTO', bio: '[Background in computational physics and machine learning, publications]' },
+      { name: 'Gökhan Dülger', role: 'Founder · CEO', bio: '[Expertise and background]' },
     ],
   },
   contact: {
