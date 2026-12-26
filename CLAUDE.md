@@ -9,7 +9,7 @@ Static [Astro](https://astro.build) site, plain CSS, self-hosted IBM Plex fonts,
 - `npm install`: install dependencies
 - `npm run dev`: local server at http://localhost:4321/crest-physics-website/
 - `npm run build`: build to `dist/`
-- Pushing to `main` publishes to https://koraygokceler.github.io/crest-physics-website/ via `.github/workflows/deploy.yml`
+- Pushing to `main` publishes to https://koraygokceler.github.io/crest-physics-website/ via `.github/workflows/deploy.yml`. In a new copy of the repository, first set Settings > Pages > Source to "GitHub Actions"; the address follows the owner and repository name
 
 Build internal links with `href()` from `src/i18n/index.ts`, because the site is served from a subpath.
 
