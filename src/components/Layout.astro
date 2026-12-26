@@ -33,7 +33,7 @@ const title =
 
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href={href(lang)}><Logo />Crest Physics</a>
+        <a class="brand" href={href(lang)}><Logo id="logo-header" />Crest Physics</a>
         <nav class="links" aria-label={t.nav.label}>
           {pages.map((p) => (
             <a href={href(lang, p)} aria-current={p === page ? 'page' : undefined}>{t.nav[p]}</a>
@@ -55,7 +55,7 @@ const title =
 
     <footer class="site-footer">
       <div class="wrap">
-        <span class="company"><Logo />{t.footer.company}</span>
+        <span class="company"><Logo id="logo-footer" height={12} />{t.footer.company}</span>
         <a href={href(lang, 'contact')}>{t.footer.contact}</a>
       </div>
     </footer>

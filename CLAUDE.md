@@ -9,7 +9,7 @@ Static [Astro](https://astro.build) site, plain CSS, self-hosted IBM Plex fonts,
 - `npm install`: install dependencies
 - `npm run dev`: local server at http://localhost:4321/crest-physics-website/
 - `npm run build`: build to `dist/`
-- Pushing to `main` publishes to https://skygok.github.io/crest-physics-website/ via `.github/workflows/deploy.yml`
+- Pushing to `main` publishes to https://koraygokceler.github.io/crest-physics-website/ via `.github/workflows/deploy.yml`
 
 Build internal links with `href()` from `src/i18n/index.ts`, because the site is served from a subpath.
 
@@ -19,6 +19,7 @@ Where things live:
 - `src/site.ts`: contact form endpoint and validation note path. While null, the form's Send button and the validation note button are inactive.
 - `src/pages/[...lang]/`: one file per page, built for both `/` (English) and `/tr/` (Turkish)
 - `src/components/Layout.astro`: header, footer and closing band shared by every page
+- `src/components/Logo.astro`: the logo, same drawing as Crest Studio; `public/favicon.svg` repeats it
 - `src/components/ContactForm.astro`: contact form; posts to the endpoint in `src/site.ts`
 - `src/styles/global.css`: all styles
 
